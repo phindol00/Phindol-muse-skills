@@ -1,0 +1,5 @@
+name: scrapling_safe_scraping
+title: Safe public web scraping
+description: Collect and extract structured data from public web pages the user is allowed to access, with robots and terms checks, rate limits and no login or bot-protection bypass.
+category: Work and knowledge
+include_in_prompt: true

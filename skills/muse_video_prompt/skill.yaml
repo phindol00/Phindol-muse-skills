@@ -1,0 +1,5 @@
+name: "muse_video_prompt"
+title: "Muse 영상 프롬프트·분할·검증"
+description: "Muse 내장 영상 생성용 프롬프트를 6단 구조로 작성하고 10초 초과분은 분할 생성해 이어붙인 뒤 프레임으로 검증할 때 사용한다. 얼굴 보존이 걸린 작업에서는 identity_preserving_media와 사용자의 확정 조건이 이 스킬보다 우선한다."
+category: "Creation"
+include_in_prompt: false

@@ -1,0 +1,5 @@
+name: "parallel_web_research"
+title: "Parallel web research"
+description: "Search, fetch and cross-check live web sources through the Parallel MCP server when the user asks for Parallel, needs excerpts from many pages at once, or wants a second search engine beside the built-in one."
+category: "Work and knowledge"
+include_in_prompt: false

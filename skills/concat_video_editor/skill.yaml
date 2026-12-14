@@ -1,0 +1,5 @@
+name: "concat_video_editor"
+title: "Concat 영상 편집기 연동·대체 편집"
+description: "오픈소스 영상 편집기 Concat(CapCut 대안, MCP 내장)을 사용하거나, Concat이 없을 때 이 환경의 ffmpeg로 같은 편집 작업을 대체 수행할 때 사용한다."
+category: "Creation"
+include_in_prompt: false
