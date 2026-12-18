@@ -50,6 +50,16 @@
 
 - Adapt these selfie techniques to the fake documentary conditions the user already confirmed. Keep the confirmed face and action mechanics first, and borrow only the camera texture, handheld imperfection, micro expression timing and natural light handling.
 
+## Lightweight prompt, dual anchor, expression beats, separated post
+
+- Keep the generation prompt light by default: about 1,000 to 1,500 characters in one language, organized as seven blocks — person, scene and camera, action and expression beats, texture and realism, audio, continuity, and one final negative line. Limit a 10 second clip to two or three simple actions, and put only the core defects in that final negative line instead of scattering prohibitions through every block. Cut generic realism boilerplate first; never shorten away the causal action mechanics, object count, or contact sequence when those are the point of the scene.
+
+- When clothing and face both need locking, pass two references with named roles: the full body or outfit reference, and a large face crop taken from the original reference itself. Never substitute a freshly generated face anchor when the user requires the original face unchanged, because a generated anchor already drifts the identity. Match the anchor aspect to the output aspect where possible, and do not use a low resolution multi panel expression sheet as the identity anchor.
+
+- Write expression as timed beats of about 0.4 to 1.5 seconds, describing the visible muscle and gaze movement in natural language first. A FACS action unit code may follow in parentheses as a supplement, never as the sole instruction. For a genuine eye smile, describe the eye corners and cheeks rising together with the mouth corners, not a mouth only smile. Expression change never licenses a change in face shape, age impression, or identity; if the two compete, identity wins.
+
+- Separate post production from generation. Do not ask the prompt for jump cuts or audio cleanup; generate one continuous take, then cut at the chosen boundary and normalize or clean the audio locally with FFmpeg. Check the actual output aspect and resolution immediately and discard a take that came back in the wrong ratio instead of building revisions on it.
+
 ## Check the output before presenting it
 
 - Inspect frames from the start, middle and end of the output against the reference before presenting it, reading extracted frames with `muse.read` when frames are available. Add a frame at each action beat, including first contact, the moment of separation, and the moment right after separation.
