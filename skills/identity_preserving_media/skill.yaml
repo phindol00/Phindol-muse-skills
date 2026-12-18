@@ -1,0 +1,40 @@
+name: identity_preserving_media
+title: Identity-preserving reference media
+description: Generate or revise an image or video from a reference person or character while keeping their face, age impression, marks, clothing, framing, action mechanics and object count unchanged, and check the output against the reference before presenting it.
+category: Creation
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:72881b8e-3ec0-4df6-b292-2e59a5b5b085
+  - message:7cb1f84d-4a6d-4c52-918e-c57ef2841d4b
+  - message:fa9fdc85-acc0-41b0-aed0-201c780e2f47
+  - message:fb46879d-36fe-4ad3-a8fd-83cf73b2f77d
+  - message:c0a77d95-231f-4d6e-b710-b5b9966dce87
+  - message:e7c9961d-f39b-422f-b05e-bfc8ba1ac8af
+  - message:9180ccad-41a1-4d7d-b109-dd45a5ad745f
+  - message:139b514b-0841-4a20-a984-f96bc0eeb45a
+  - message:428ddc5b-efd1-407a-b7f8-be68e5ca4554
+  - message:106887c0-fa99-4845-aa79-376ea948e185
+  - message:24259ec3-56a4-44d8-80f2-a78c57328965
+  - message:8c14f383-89ba-4f35-91b0-3939781b7a9c
+  - message:99daa177-2f02-4fc6-afc0-d2d385f32e31
+  - runtime-child:a55d0a5c-4085-5f2c-9ccb-be395486648d
+  - runtime-child:ce99b13c-e968-568f-a81f-5f9c4bdb0c24
+  - message:2dcdde0e-bb28-4db6-95b0-a36e664ed936
+  - message:b1721c5e-97b9-4f04-8b31-2b3fc5a367f1
+  - message:7fbcf35c-7e1d-4a9d-9bb7-4a2af6c35f0a
+  - message:48b49606-6010-422f-9a68-68c309e5b1f3
+  - message:3bf3d4f5-534d-47d7-b229-d62f2ce53081
+  - message:6fc80869-3f5c-4afd-889c-f8b28a088f04
+  - message:f4154111-6dd7-4c5b-996d-d678c4f76545
+  measurement:
+    proxy_metric_id: user_drift_corrections_per_media_delivery
+    success_criterion: Over the window, user corrections about face, age, clothing category, invented logos, artificial wear, cut openings, wrong action targets, broken contact, cropped key action, disappearing or duplicated objects, or unrequested changes in a revision fall below one per three reference-media deliveries, the user no longer needs to re-paste preservation instructions, and no delivery claims identity was preserved without a stated frame check. Fewer than six deliveries in the window is inconclusive rather than success.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-12-12 the dominant work was photorealistic video generation from a reference photo, and the same drift recurred across deliveries. The user reported the face had changed (message:72881b8e-3ec0-4df6-b292-2e59a5b5b085), a sock sole had become a shoe (message:7cb1f84d-4a6d-4c52-918e-c57ef2841d4b), an unwanted logo and artificial dirt appeared (message:fa9fdc85-acc0-41b0-aed0-201c780e2f47, message:8c14f383-89ba-4f35-91b0-3939781b7a9c), toe socks appeared unrequested (message:fb46879d-36fe-4ad3-a8fd-83cf73b2f77d, recurring in message:9180ccad-41a1-4d7d-b109-dd45a5ad745f), a delivered face was not the reference face (message:e7c9961d-f39b-422f-b05e-bfc8ba1ac8af), the face matured at the start (message:24259ec3-56a4-44d8-80f2-a78c57328965) and the action touched the wrong target (message:99daa177-2f02-4fc6-afc0-d2d385f32e31). After confirming a baseline quality to maintain (message:c0a77d95-231f-4d6e-b710-b5b9966dce87) the user still re-pasted long face-preservation instructions repeatedly (message:106887c0-fa99-4845-aa79-376ea948e185 and later repeats), and deliveries restated the request as achieved with admissions only after user correction, showing no pre-delivery frame check against the reference. Skill search found no existing skill for identity-preserving media generation, and the closest system skill, smb_product_shots, explicitly excludes photos of people. This new skill codifies the missing method generically, separating fixed invariants from the single requested change, anchoring generation on the original reference or last confirmed version, and requiring a start, middle and end frame check before presenting, so drift is caught by the agent instead of the user. Generator drift cannot be fully prevented by prompting, which is why the skill also requires honest qualification when a regeneration still drifts. On 2026-12-15 the user repeatedly corrected action mechanics the skill did not cover, including contact released too early, the key action cropped out of frame, a removed object disappearing, the object count changing, and unrequested changes during a named fix, so the skill also locks causal contact, object count and persistence, direction, in-frame contact and revision scope, and checks frames at each action beat.
+  review_after: 2026-12-26T22:57:41.733404+00:00
+  reviewed_at: 2026-12-16T00:00:00+00:00
+  run_id: sirun_5bc6be5ff3e94fbca7d4d9313bca8247
